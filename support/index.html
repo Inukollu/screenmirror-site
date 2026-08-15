@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support — ScreenMirror</title>
+    <meta name="description" content="How to get help with ScreenMirror, and what to include when reporting a problem." />
+    <meta name="theme-color" content="#0758f7" />
+    <link rel="icon" href="../assets/screenmirror-logo.svg" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="nav shell">
+      <a class="brand" href="../" aria-label="ScreenMirror home">
+        <img src="../assets/screenmirror-logo.svg" alt="" />
+        <span>ScreenMirror</span>
+      </a>
+      <nav class="nav-links">
+        <a class="quiet-link" href="../#download">Download</a>
+        <a class="quiet-link" href="../privacy/">Privacy</a>
+      </nav>
+    </header>
+
+    <main class="policy shell">
+      <h1>Support</h1>
+      <p class="updated">ScreenMirror 0.2.1</p>
+
+      <p>ScreenMirror is built and supported directly by Vasu Inukollu. Email <a href="mailto:vasu@inukollu.in">vasu@inukollu.in</a> and you will reach the person who wrote it.</p>
+
+      <h2>Reporting a problem</h2>
+      <p>Most issues are diagnosed much faster with a few specifics. Where you can, include:</p>
+      <ul>
+        <li>The ScreenMirror version, from Apps &amp; features or the installer filename.</li>
+        <li>Your Windows edition and build — <code>winver</code> reports both.</li>
+        <li>The GPU and driver version, from Device Manager or <code>dxdiag</code>.</li>
+        <li>The browser and version doing the viewing.</li>
+        <li>What you expected, what happened instead, and whether it repeats.</li>
+      </ul>
+      <p>Please do not send screenshots or recordings of the mirrored desktop unless you have checked what they contain and are entitled to share it.</p>
+
+      <h2>Installing</h2>
+      <p>ScreenMirror installs machine-wide and needs administrator rights for the install itself. With Windows Package Manager:</p>
+      <pre><code>winget install Inukollu.ScreenMirror</code></pre>
+      <p>Builds are not yet code-signed, so Windows SmartScreen will warn before the installer runs, and a managed environment may need an administrator policy exception. Verify the SHA-256 published with each release before installing — the <a href="../#download">download page</a> lists it alongside the command to check it.</p>
+
+      <h2>Deployment questions</h2>
+      <p>Enrollment, network and proxy requirements, and enterprise deployment are covered in the documentation supplied with a deployment. If you are evaluating ScreenMirror for an organization, email the address above.</p>
+
+      <h2>If your screen is being mirrored</h2>
+      <p>Questions about who can view your desktop, when, and why belong with the organization that installed the software — your employer or its IT function. The publisher has no access to any deployment or session. See the <a href="../privacy/">privacy notice</a>.</p>
+
+      <h2>Response times</h2>
+      <p>This is independently built software, not a staffed support desk. Expect a reply within a few working days rather than within hours, and no guaranteed response time unless one has been agreed with you in writing.</p>
+    </main>
+
+    <footer class="shell">
+      <p>Built independently by Vasu Inukollu. Proprietary software.</p>
+      <a href="mailto:vasu@inukollu.in">vasu@inukollu.in</a>
+    </footer>
+  </body>
+</html>
