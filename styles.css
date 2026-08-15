@@ -46,6 +46,8 @@ h1 { max-width:760px; font-size:clamp(48px,7.2vw,86px); line-height:.98; }
 .download-grid { display:grid; grid-template-columns:1.35fr .65fr; gap:56px; align-items:start; }
 .download-main h3 { margin:44px 0 14px; font-size:21px; }
 .download-main p { color:#46546a; font-size:16px; line-height:1.7; }
+.release-version { margin:0 0 20px; color:var(--muted); font-size:15px; }
+.release-version strong { color:var(--ink); font-family:'Manrope',sans-serif; }
 .download-meta { margin-top:18px; color:var(--muted); font-size:15px; }
 .download-meta a { color:var(--blue); font-weight:600; }
 .download-main pre { margin:14px 0 0; padding:16px 18px; background:var(--ink); border-radius:12px; overflow-x:auto; }
