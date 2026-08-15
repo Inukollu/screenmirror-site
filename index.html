@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Generated file. Edit index.template.html instead. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -21,7 +20,6 @@
         <span>ScreenMirror</span>
       </a>
       <nav class="nav-links">
-        <a class="quiet-link" href="#download">Download</a>
         <a class="quiet-link" href="privacy/">Privacy</a>
         <a class="quiet-link" href="support/">Support</a>
       </nav>
@@ -34,14 +32,10 @@
           <h1>The screen, where you need to see it.</h1>
           <p class="lede">ScreenMirror streams a Windows display to a browser. Capture and encoding run on the graphics hardware, and the person watching needs nothing but a current browser.</p>
           <div class="actions">
-            <a class="button" href="#download">Download for Windows</a>
-            <button class="copy-field" type="button" data-copy="winget install Inukollu.ScreenMirror" aria-label="Copy winget install command">
-              <code>winget install Inukollu.ScreenMirror</code>
-              <span class="copy-hint" aria-hidden="true">Copy</span>
-            </button>
+            <a class="button" href="mailto:vasu@inukollu.in?subject=ScreenMirror">Get in touch</a>
           </div>
-          <div class="badges" aria-label="Requirements">
-            <span>Windows 10 &amp; 11</span><span>64-bit</span><span>MSI installer</span>
+          <div class="badges" aria-label="Platform">
+            <span>Windows 10 &amp; 11</span><span>64-bit</span><span>Browser-based viewing</span>
           </div>
         </div>
         <div class="hero-mark" aria-hidden="true">
@@ -67,65 +61,11 @@
         <p>ScreenMirror is deployed by an organization to make a Windows desktop visible to authorized viewers. Whoever installs it is responsible for telling the people using that desktop, and for the lawful basis to do so.</p>
         <a href="privacy/">Read the privacy notice <span aria-hidden="true">→</span></a>
       </section>
-
-      <section class="download shell" id="download" aria-labelledby="download-title">
-        <div class="section-heading">
-          <p class="eyebrow">DOWNLOAD</p>
-          <h2 id="download-title">Get ScreenMirror</h2>
-        </div>
-
-        <div class="download-grid">
-          <div class="download-main">
-            <p class="release-version">Latest release <strong>0.2.1</strong> · 15 August 2026</p>
-            <a class="button" href="https://github.com/Inukollu/screenmirror-site/releases/download/v0.2.1/ScreenMirror-0.2.1-win-x64.msi">Download the x64 installer</a>
-            <p class="download-meta">MSI · 85.9 MB · machine-wide install · Windows 10 &amp; 11, 64-bit</p>
-
-            <h3>Verify the download</h3>
-            <p>The installer is not yet code-signed, so Windows SmartScreen will warn before it runs and a managed environment may need an administrator exception. Check <code>ScreenMirror-0.2.1-win-x64.msi</code> against its SHA-256 before installing:</p>
-            <button class="copy-field wide hash" type="button" data-copy="85355E89E1A0D33475D12B123257D7D660FD98F67EB63B007DB4E00E6896FEF5" aria-label="Copy SHA-256 checksum">
-              <code>85355E89E1A0D33475D12B123257D7D660FD98F67EB63B007DB4E00E6896FEF5</code>
-              <span class="copy-hint" aria-hidden="true">Copy</span>
-            </button>
-            <p>In PowerShell:</p>
-            <pre><code>Get-FileHash .\ScreenMirror-0.2.1-win-x64.msi -Algorithm SHA256</code></pre>
-
-            <h3>Install with Windows Package Manager</h3>
-            <button class="copy-field wide" type="button" data-copy="winget install Inukollu.ScreenMirror" aria-label="Copy winget install command">
-              <code>winget install Inukollu.ScreenMirror</code>
-              <span class="copy-hint" aria-hidden="true">Copy</span>
-            </button>
-          </div>
-
-          <aside class="download-side">
-            <h3>Requirements</h3>
-            <ul>
-              <li>Windows 10 or Windows 11, 64-bit</li>
-              <li>A GPU with hardware H.264 encoding</li>
-              <li>A current Chromium-based browser to view</li>
-            </ul>
-            <h3>Early release</h3>
-            <p>ScreenMirror is under active development and this build is an early one. Please report what breaks.</p>
-            <a class="quiet-link" href="support/">Get support <span aria-hidden="true">→</span></a>
-          </aside>
-        </div>
-      </section>
     </main>
 
     <footer class="shell">
       <p>Built independently by Vasu Inukollu. Proprietary software.</p>
       <a href="mailto:vasu@inukollu.in">vasu@inukollu.in</a>
     </footer>
-
-    <script>
-      document.querySelectorAll('.copy-field').forEach(function (el) {
-        el.addEventListener('click', function () {
-          navigator.clipboard.writeText(el.dataset.copy).then(function () {
-            var hint = el.querySelector('.copy-hint');
-            hint.textContent = 'Copied';
-            setTimeout(function () { hint.textContent = 'Copy'; }, 1600);
-          });
-        });
-      });
-    </script>
   </body>
 </html>
