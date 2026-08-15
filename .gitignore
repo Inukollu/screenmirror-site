@@ -1,0 +1,8 @@
+# Never commit installers here — they belong on GitHub Releases, not in the
+# Pages repo. Pages is capped at 1 GB and every committed binary is permanent.
+*.msi
+*.exe
+*.zip
+dist/
+node_modules/
+.DS_Store

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy — ScreenMirror</title>
+    <meta name="description" content="How ScreenMirror handles screen content, credentials, and diagnostics, and who is responsible for what." />
+    <meta name="theme-color" content="#0758f7" />
+    <link rel="icon" href="../assets/screenmirror-logo.svg" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="nav shell">
+      <a class="brand" href="../" aria-label="ScreenMirror home">
+        <img src="../assets/screenmirror-logo.svg" alt="" />
+        <span>ScreenMirror</span>
+      </a>
+      <a class="quiet-link" href="../#download">Download</a>
+    </header>
+
+    <main class="policy shell">
+      <h1>Privacy notice</h1>
+      <p class="updated">Last updated 15 August 2026 · Applies to ScreenMirror 0.2.1</p>
+
+      <p>ScreenMirror mirrors a Windows desktop to a browser. That is inherently sensitive, so this notice is specific about what the software does, what it does not do, and who is answerable for it.</p>
+
+      <h2>Two different responsibilities</h2>
+      <p>ScreenMirror is software, not a service. It is published by Vasu Inukollu and installed and operated by an organization on its own machines and network.</p>
+      <ul>
+        <li><strong>The organization that deploys it</strong> decides whose desktop is mirrored, who may view it, and on what legal basis. It is responsible for informing the people whose screens are captured and for obtaining any consent or notice its jurisdiction and employment agreements require.</li>
+        <li><strong>The publisher</strong> writes and distributes the software. The publisher does not operate a service that receives, stores, or can access mirrored screen content.</li>
+      </ul>
+
+      <h2>Screen content</h2>
+      <p>While a viewing session is active, ScreenMirror captures the selected display and encodes it for transmission to an authorized viewer over WebRTC. Capture is performed by the Windows Graphics Capture API.</p>
+      <p>The agent runs as a self-hosted endpoint on the Windows machine. Its native signaling server binds only to <code>127.0.0.1</code>, and browsers connect through the agent's own relay, which validates the caller before the internal connection is opened. There is no publisher-operated backend in this path. Where mirrored content travels, and what infrastructure it crosses, is determined entirely by the deploying organization's network and configuration.</p>
+
+      <h2>Credentials and identity</h2>
+      <p>ScreenMirror does not perform interactive login, register an OAuth2 client, issue tokens, or store identity-provider credentials. Identity is handled by the organization's own managing application and identity provider, which supply the agent with token validation metadata. ScreenMirror validates the signature, issuer, audience, and lifetime of access tokens presented to it.</p>
+
+      <h2>Logs and diagnostics</h2>
+      <p>Because browser WebSocket APIs cannot set an authorization header, the viewer supplies its access token as a query parameter when opening the signaling connection. The agent suppresses the ASP.NET request diagnostics that would otherwise write that URL to its logs. Organizations running reverse proxies or ingress in front of the agent should apply the same care, and should prefer short-lived, audience-restricted tokens.</p>
+      <p>ScreenMirror's diagnostics describe stream behaviour — bitrate, frame cadence, dropped frames, jitter, and mode transitions. They are emitted locally to the deploying organization. They are not sent to the publisher.</p>
+
+      <h2>This website and the download</h2>
+      <p>This site is static and carries no analytics, advertising, or tracking cookies. It is hosted on GitHub Pages, and the installer is served from GitHub Releases; GitHub receives and logs request metadata such as IP address as part of serving them, under its own privacy practices. Nothing on this site is collected by the publisher.</p>
+      <p>If you email the address below, that message is held in the publisher's mailbox and used only to answer you.</p>
+
+      <h2>If your screen is being mirrored</h2>
+      <p>The publisher has no access to your organization's deployment, its configuration, or any session, and cannot tell you who viewed a session or retrieve any recording. Direct those questions to the organization that installed the software — your employer or its IT function.</p>
+
+      <h2>Changes</h2>
+      <p>ScreenMirror is under active development. This notice will be updated as the software changes, and the date at the top will change with it.</p>
+
+      <h2>Contact</h2>
+      <p><a href="mailto:vasu@inukollu.in">vasu@inukollu.in</a></p>
+    </main>
+
+    <footer class="shell">
+      <p>Built independently by Vasu Inukollu. Proprietary software.</p>
+      <a href="mailto:vasu@inukollu.in">vasu@inukollu.in</a>
+    </footer>
+  </body>
+</html>

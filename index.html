@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScreenMirror — Windows screen mirroring over WebRTC</title>
+    <meta name="description" content="Mirror a Windows display to a browser over WebRTC, using Windows Graphics Capture and hardware H.264 encoding." />
+    <meta property="og:title" content="ScreenMirror" />
+    <meta property="og:description" content="Mirror a Windows display to a browser over WebRTC, using Windows Graphics Capture and hardware H.264 encoding." />
+    <meta property="og:url" content="https://screenmirror.inukollu.in/" />
+    <meta property="og:image" content="https://screenmirror.inukollu.in/assets/screenmirror-logo.svg" />
+    <meta name="theme-color" content="#0758f7" />
+    <link rel="icon" href="assets/screenmirror-logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav shell">
+      <a class="brand" href="./" aria-label="ScreenMirror home">
+        <img src="assets/screenmirror-logo.svg" alt="" />
+        <span>ScreenMirror</span>
+      </a>
+      <nav class="nav-links">
+        <a class="quiet-link" href="#download">Download</a>
+        <a class="quiet-link" href="privacy/">Privacy</a>
+        <a class="quiet-link" href="https://github.com/Inukollu/screenmirror-site/issues">Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow">WINDOWS DISPLAY, LIVE IN A BROWSER</p>
+          <h1>The screen, where you need to see it.</h1>
+          <p class="lede">ScreenMirror streams a Windows display to a browser over WebRTC. Capture stays on the GPU, encoding runs in hardware, and the viewer needs nothing but a modern browser.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/Inukollu/screenmirror-site/releases/download/v0.2.1/ScreenMirror-0.2.1-win-x64.msi">Download for Windows</a>
+            <button class="copy-field" type="button" data-copy="winget install Inukollu.ScreenMirror" aria-label="Copy winget install command">
+              <code>winget install Inukollu.ScreenMirror</code>
+              <span class="copy-hint" aria-hidden="true">Copy</span>
+            </button>
+          </div>
+          <div class="badges" aria-label="Requirements">
+            <span>Windows 10 &amp; 11</span><span>64-bit</span><span>MSI installer</span><span>Version 0.2.1</span>
+          </div>
+        </div>
+        <div class="hero-mark" aria-hidden="true">
+          <img src="assets/screenmirror-logo.svg" alt="" />
+        </div>
+      </section>
+
+      <section class="features shell" aria-labelledby="features-title">
+        <div class="section-heading">
+          <p class="eyebrow">BUILT FOR LIVE DISPLAY</p>
+          <h2 id="features-title">Low latency, without the workstation tax.</h2>
+        </div>
+        <div class="feature-grid">
+          <article><span>01</span><h3>Captures on the GPU</h3><p>Windows Graphics Capture keeps frames on D3D11 surfaces, so the desktop is read without copying pixels through system memory.</p></article>
+          <article><span>02</span><h3>Encodes in hardware</h3><p>Media Foundation H.264 runs on the GPU’s dedicated encoder, leaving the CPU free for the work the machine is actually doing.</p></article>
+          <article><span>03</span><h3>Adapts to the network</h3><p>Congestion control, retransmission, and FEC hold the stream together, and cadence sampling adjusts resolution and frame rate under pressure.</p></article>
+          <article><span>04</span><h3>Views in a browser</h3><p>The receiving side is WebRTC in a current browser. Nothing to install, nothing to update, on the machine doing the watching.</p></article>
+        </div>
+      </section>
+
+      <section class="privacy-callout shell">
+        <div><p class="eyebrow">KNOW WHAT IT IS</p><h2>This software transmits a desktop.</h2></div>
+        <p>ScreenMirror is deployed by an organization to make a Windows desktop visible to authorized viewers. Whoever installs it is responsible for telling the people using that desktop, and for the lawful basis to do so.</p>
+        <a href="privacy/">Read the privacy notice <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="download shell" id="download" aria-labelledby="download-title">
+        <div class="section-heading">
+          <p class="eyebrow">DOWNLOAD</p>
+          <h2 id="download-title">ScreenMirror 0.2.1</h2>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-main">
+            <a class="button" href="https://github.com/Inukollu/screenmirror-site/releases/download/v0.2.1/ScreenMirror-0.2.1-win-x64.msi">Download the x64 installer</a>
+            <p class="download-meta">MSI · 85.9 MB · machine-wide install · <a href="https://github.com/Inukollu/screenmirror-site/releases">All releases</a></p>
+
+            <h3>Install with Windows Package Manager</h3>
+            <button class="copy-field wide" type="button" data-copy="winget install Inukollu.ScreenMirror" aria-label="Copy winget install command">
+              <code>winget install Inukollu.ScreenMirror</code>
+              <span class="copy-hint" aria-hidden="true">Copy</span>
+            </button>
+
+            <h3>Verify the download</h3>
+            <p>The installer is not yet code-signed, so Windows SmartScreen will warn before it runs and a managed environment may need an administrator exception. Check the SHA-256 before installing:</p>
+            <button class="copy-field wide hash" type="button" data-copy="85355E89E1A0D33475D12B123257D7D660FD98F67EB63B007DB4E00E6896FEF5" aria-label="Copy SHA-256 checksum">
+              <code>85355E89E1A0D33475D12B123257D7D660FD98F67EB63B007DB4E00E6896FEF5</code>
+              <span class="copy-hint" aria-hidden="true">Copy</span>
+            </button>
+            <p>In PowerShell:</p>
+            <pre><code>Get-FileHash .\ScreenMirror-0.2.1-win-x64.msi -Algorithm SHA256</code></pre>
+          </div>
+
+          <aside class="download-side">
+            <h3>Requirements</h3>
+            <ul>
+              <li>Windows 10 or Windows 11, 64-bit</li>
+              <li>A GPU with hardware H.264 encoding</li>
+              <li>A current Chromium-based browser to view</li>
+            </ul>
+            <h3>Early release</h3>
+            <p>ScreenMirror is under active development and this build is an early one. Please report what breaks.</p>
+            <a class="quiet-link" href="https://github.com/Inukollu/screenmirror-site/issues">Open an issue <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <p>Built independently by Vasu Inukollu. Proprietary software.</p>
+      <a href="mailto:vasu@inukollu.in">vasu@inukollu.in</a>
+    </footer>
+
+    <script>
+      document.querySelectorAll('.copy-field').forEach(function (el) {
+        el.addEventListener('click', function () {
+          navigator.clipboard.writeText(el.dataset.copy).then(function () {
+            var hint = el.querySelector('.copy-hint');
+            hint.textContent = 'Copied';
+            setTimeout(function () { hint.textContent = 'Copy'; }, 1600);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
