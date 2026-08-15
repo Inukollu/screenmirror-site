@@ -32,15 +32,14 @@
       </ul>
 
       <h2>Screen content</h2>
-      <p>While a viewing session is active, ScreenMirror captures the selected display and encodes it for transmission to an authorized viewer over WebRTC. Capture is performed by the Windows Graphics Capture API.</p>
-      <p>The agent runs as a self-hosted endpoint on the Windows machine. Its native signaling server binds only to <code>127.0.0.1</code>, and browsers connect through the agent's own relay, which validates the caller before the internal connection is opened. There is no publisher-operated backend in this path. Where mirrored content travels, and what infrastructure it crosses, is determined entirely by the deploying organization's network and configuration.</p>
+      <p>While a viewing session is active, ScreenMirror captures the selected display and sends it to an authorized viewer. Nothing is captured outside an active session, and the software does not record sessions to disk.</p>
+      <p>Mirrored content travels within the deploying organization's own network and configuration. No publisher-operated service sits in that path, and the publisher cannot see, intercept, or recover what is mirrored.</p>
 
       <h2>Credentials and identity</h2>
-      <p>ScreenMirror does not perform interactive login, register an OAuth2 client, issue tokens, or store identity-provider credentials. Identity is handled by the organization's own managing application and identity provider, which supply the agent with token validation metadata. ScreenMirror validates the signature, issuer, audience, and lifetime of access tokens presented to it.</p>
+      <p>ScreenMirror does not create accounts, issue credentials, or store identity-provider secrets. Who may view a session is decided by the deploying organization through its own identity provider; ScreenMirror checks the credential presented to it and refuses anything invalid or expired.</p>
 
       <h2>Logs and diagnostics</h2>
-      <p>Because browser WebSocket APIs cannot set an authorization header, the viewer supplies its access token as a query parameter when opening the signaling connection. The agent suppresses the ASP.NET request diagnostics that would otherwise write that URL to its logs. Organizations running reverse proxies or ingress in front of the agent should apply the same care, and should prefer short-lived, audience-restricted tokens.</p>
-      <p>ScreenMirror's diagnostics describe stream behaviour — bitrate, frame cadence, dropped frames, jitter, and mode transitions. They are emitted locally to the deploying organization. They are not sent to the publisher.</p>
+      <p>ScreenMirror's diagnostics describe how the stream is performing — things like frame rate and picture quality under load — rather than what is on the screen. They stay on the deploying organization's own systems and are not sent to the publisher.</p>
 
       <h2>This website and the download</h2>
       <p>This site is static and carries no analytics, advertising, or tracking cookies. It is hosted on GitHub Pages, and the installer is served from GitHub Releases; GitHub receives and logs request metadata such as IP address as part of serving them, under its own privacy practices. Nothing on this site is collected by the publisher.</p>
