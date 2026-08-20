@@ -5,6 +5,7 @@ to a browser over WebRTC.
 
 - Website: <https://screenmirror.inukollu.in/>
 - Support: <https://screenmirror.inukollu.in/support/>
+- Documentation: <https://screenmirror.inukollu.in/docs/>
 - Privacy: <https://screenmirror.inukollu.in/privacy/>
 - Windows Package Manager: `winget install Inukollu.ScreenMirror`
 

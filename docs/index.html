@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentation — ScreenMirror</title>
+    <meta name="description" content="ScreenMirror viewer modes, metrics, browser APIs, and supported platform behavior." />
+    <meta name="theme-color" content="#0758f7" />
+    <link rel="icon" href="../assets/screenmirror-logo.svg" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="nav shell">
+      <a class="brand" href="../" aria-label="ScreenMirror home">
+        <img src="../assets/screenmirror-logo.svg" alt="" />
+        <span>ScreenMirror</span>
+      </a>
+      <nav class="nav-links">
+        <a class="quiet-link" href="../support/">Support</a>
+        <a class="quiet-link" href="../privacy/">Privacy</a>
+      </nav>
+    </header>
+
+    <main class="policy shell">
+      <h1>Documentation</h1>
+      <p class="updated">Viewer modes and integration APIs</p>
+      <p>ScreenMirror uses a native Windows sender and a browser receiver. The receiver reports playback health and optional resource ceilings. Capture, encoding, congestion control, and adaptation decisions remain sender-owned.</p>
+
+      <h2>Bandwidth modes</h2>
+      <table>
+        <thead><tr><th>Mode</th><th>Ceiling</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td>Auto</td><td>None</td><td>The sender and WebRTC congestion controller use the configured sender maximum and measured network capacity.</td></tr>
+          <tr><td>Data Saver</td><td>1 Mbps</td><td>Prioritizes reduced data use. The sender may lower frame rate or resolution when necessary.</td></tr>
+          <tr><td>Balanced</td><td>3 Mbps</td><td>Balances text clarity, motion, and data use.</td></tr>
+          <tr><td>Quality</td><td>Up to 8 Mbps</td><td>Allows higher quality, still limited by sender configuration and congestion control.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The current sender produces one shared encoded stream. Until simulcast or per-viewer encoders are available, the most restrictive active receiver constraint governs that shared stream.</p>
+
+      <h2>Viewer metrics</h2>
+      <ul>
+        <li><strong>Delay:</strong> capture-to-display timing when synchronized frame metadata is available; otherwise an estimate based on half RTT, jitter-buffer delay, and decode time.</li>
+        <li><strong>RTT:</strong> WebRTC candidate-pair round-trip time.</li>
+        <li><strong>Mode:</strong> the sender-selected Static, Balanced, or Motion content mode.</li>
+        <li><strong>FPS, resolution, bandwidth, and loss:</strong> interval measurements derived from WebRTC inbound statistics.</li>
+      </ul>
+
+      <h2>Browser-facing APIs</h2>
+      <h3><code>GET /api/signaling</code></h3>
+      <p>WebSocket relay used for GStreamer WebRTC signaling. When authentication is enabled, the browser supplies its short-lived bearer token using the <code>access_token</code> query parameter because the browser WebSocket API cannot set an Authorization header.</p>
+
+      <h3><code>POST /api/telemetry/receiver</code></h3>
+      <p>Accepts interval-based receiver playback statistics and an optional bitrate ceiling. The ceiling is a temporary sender-policy input, not a receiver-selected encoder setting.</p>
+      <pre>{
+  "sessionId": "receiver-session-id",
+  "measuredAt": "2026-08-20T15:30:00Z",
+  "framesDecoded": 60,
+  "framesDropped": 0,
+  "totalDecodeTimeSeconds": 0.3,
+  "jitterBufferDelaySeconds": 0.1,
+  "jitterBufferEmittedCount": 60,
+  "freezeCount": 0,
+  "packetsReceived": 120,
+  "packetsLost": 0,
+  "maximumBitrateBitsPerSecond": 3000000
+}</pre>
+      <p>Use <code>null</code> for automatic bandwidth. Explicit ceilings must be between 500 Kbps and 100 Mbps and expire unless refreshed by receiver telemetry.</p>
+
+      <h2>Native control protocol</h2>
+      <p>The .NET Windows host controls the Rust/GStreamer media runner using versioned newline-delimited JSON. Protocol v2 adds the optional <code>maximum_bitrate_bps</code> ceiling and reports the effective sender bitrate ceiling in structured diagnostics.</p>
+
+      <h2>Supported scope</h2>
+      <p>Windows Graphics Capture, D3D11 surfaces, Media Foundation hardware H.264, WebRTC browser playback, receiver telemetry, and live sender adaptation are supported. Remote input and audio are intentionally outside the initial scope.</p>
+    </main>
+
+    <footer class="shell">
+      <p>Built independently by Vasu Inukollu. Proprietary software.</p>
+      <a href="mailto:vasu@inukollu.in">vasu@inukollu.in</a>
+    </footer>
+  </body>
+</html>
